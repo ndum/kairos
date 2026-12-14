@@ -248,7 +248,9 @@
     "stops": {
       "loading": "Recherche des arrêts à proximité …",
       "none": "Il n’y a aucun arrêt près de ce lieu.",
-      "failed": "Les arrêts à proximité n’ont pas pu être chargés."
+      "failed": "Les arrêts à proximité n’ont pas pu être chargés.",
+      "from": "Monter à",
+      "to": "Descendre à"
     }
   },
   "routes": {

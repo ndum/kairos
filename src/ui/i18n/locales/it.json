@@ -248,7 +248,9 @@
     "stops": {
       "loading": "Ricerca delle fermate vicine …",
       "none": "Non c’è nessuna fermata vicino a questo luogo.",
-      "failed": "Non è stato possibile caricare le fermate vicine."
+      "failed": "Non è stato possibile caricare le fermate vicine.",
+      "from": "Salire a",
+      "to": "Scendere a"
     }
   },
   "routes": {

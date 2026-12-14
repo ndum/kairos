@@ -1,8 +1,7 @@
 import type { Coordinates } from '@/domain/geo'
 import type { Place, StopRef } from '@/domain/route'
 
-import type { PlaceFinder } from './place-finder'
-import { MIN_PLACE_QUERY_LENGTH } from './place-finder'
+import { MIN_PLACE_QUERY_LENGTH, type NearbyStop, type PlaceFinder } from './place-finder'
 import type { FoundPlace } from './ports/place-search'
 import type { StopSearch } from './stop-search'
 
@@ -54,33 +53,23 @@ export async function findQuickTargets(
   return [...stopTargets, ...placeTargets]
 }
 
-/** No stop lies near the place, so no trip can start or end there. */
-export class NoStopNearby extends Error {
-  constructor() {
-    super('No stop lies near the place.')
-    this.name = 'NoStopNearby'
-  }
+/** Where to look for stops around a target. A stop needs no search, so it has none. */
+export const coordinatesOf = (target: QuickTarget): Coordinates | null => {
+  if (target.kind === 'stop') return null
+  return target.kind === 'place' ? target.place.coordinates : target.coordinates
 }
 
 /**
- * The place of a quick trip. A stop is used as it is. Around a place or the position, the two
- * closest stops are taken with the walk to each, and planning picks whichever is faster.
+ * The place of a quick trip. A stop is used as it is. A place or the position needs the stop
+ * the user chose among those nearby, with the walk to it.
  */
-export async function placeOf(
-  target: QuickTarget,
-  places: Pick<PlaceFinder, 'stopsNear'>,
-  signal?: AbortSignal,
-): Promise<Place> {
+export function placeOf(target: QuickTarget, chosen: NearbyStop | null): Place | null {
   if (target.kind === 'stop') return { name: target.stop.name, stop: target.stop, walk: 0 }
-
-  const coordinates = target.kind === 'place' ? target.place.coordinates : target.coordinates
-  const [closest, next] = await places.stopsNear(coordinates, signal)
-  if (!closest) throw new NoStopNearby()
+  if (!chosen) return null
   return {
     name: quickTargetName(target),
-    stop: closest.stop,
-    walk: closest.walk,
-    ...(next && { secondStop: { stop: next.stop, walk: next.walk } }),
-    coordinates,
+    stop: chosen.stop,
+    walk: chosen.walk,
+    coordinates: target.kind === 'place' ? target.place.coordinates : target.coordinates,
   }
 }
