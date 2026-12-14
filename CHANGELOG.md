@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.6.1](https://github.com/ndum/kairos/compare/v1.6.0...v1.6.1) (2026-12-14)
+
+
+### Bug Fixes
+
+* dialog on the iPhone and trip rows on large screens ([#66](https://github.com/ndum/kairos/issues/66)) ([14fdd07](https://github.com/ndum/kairos/commit/14fdd07153060a047d2e9b219db894667ef381de))
+
 ## [1.6.0](https://github.com/ndum/kairos/compare/v1.5.0...v1.6.0) (2026-12-14)
 
 
