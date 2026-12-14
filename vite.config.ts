@@ -29,6 +29,8 @@ export default defineConfig(({ mode }) => ({
     VueI18n({
       include: fileURLToPath(new URL('./src/ui/i18n/locales/**', import.meta.url)),
       fullInstall: false,
+      // The messages are compiled during the build, so the compiler of vue-i18n is not shipped.
+      dropMessageCompiler: true,
     }),
     Icons({ compiler: 'vue3' }),
     VitePWA({
