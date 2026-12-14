@@ -1,5 +1,18 @@
 # Changelog
 
+## [1.7.0](https://github.com/ndum/kairos/compare/v1.6.1...v1.7.0) (2026-12-14)
+
+
+### Features
+
+* **plan:** choose the stop near a place of a quick trip ([#70](https://github.com/ndum/kairos/issues/70)) ([2628510](https://github.com/ndum/kairos/commit/26285104bed05b14519eb3d97b8403aaf5ece6bf))
+
+
+### Bug Fixes
+
+* **dialog:** hide the closed sheet on the board ([#69](https://github.com/ndum/kairos/issues/69)) ([4b54d38](https://github.com/ndum/kairos/commit/4b54d3861e6a5e0af03bcdec6e60d0b34cc7fbfd))
+* **ui:** put long options of a segmented control below each other ([#68](https://github.com/ndum/kairos/issues/68)) ([771a24a](https://github.com/ndum/kairos/commit/771a24ac6d1dfc39ee5b44d7273cd40af92f2439))
+
 ## [1.6.1](https://github.com/ndum/kairos/compare/v1.6.0...v1.6.1) (2026-12-14)
 
 
