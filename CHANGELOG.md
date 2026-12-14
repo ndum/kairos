@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.6.0](https://github.com/ndum/kairos/compare/v1.5.0...v1.6.0) (2026-12-14)
+
+
+### Features
+
+* **plan:** plan a trip once to any destination ([#64](https://github.com/ndum/kairos/issues/64)) ([a3297e3](https://github.com/ndum/kairos/commit/a3297e30cc1d6bfe3167b986b8d101063f5d1f1b))
+
 ## [1.5.0](https://github.com/ndum/kairos/compare/v1.4.0...v1.5.0) (2026-10-31)
 
 
