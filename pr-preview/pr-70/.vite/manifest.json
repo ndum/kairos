@@ -1,0 +1,359 @@
+{
+  "_AppDialog--_UKM1ii.js": {
+    "file": "assets/AppDialog--_UKM1ii.js",
+    "name": "AppDialog",
+    "imports": [
+      "_vendor-BdOA6Faw.js",
+      "_app-CtXz6dLH.js"
+    ],
+    "css": [
+      "assets/AppDialog-DHiVZG-Q.css"
+    ]
+  },
+  "_AppDialog-DHiVZG-Q.css": {
+    "file": "assets/AppDialog-DHiVZG-Q.css",
+    "src": "_AppDialog-DHiVZG-Q.css"
+  },
+  "_TextField-BSII0ZHM.js": {
+    "file": "assets/TextField-BSII0ZHM.js",
+    "name": "TextField",
+    "imports": [
+      "_vendor-BdOA6Faw.js"
+    ]
+  },
+  "_TripSheet-9a_bte2l.css": {
+    "file": "assets/TripSheet-9a_bte2l.css",
+    "src": "_TripSheet-9a_bte2l.css"
+  },
+  "_TripSheet-BKiZ4zoL.js": {
+    "file": "assets/TripSheet-BKiZ4zoL.js",
+    "name": "TripSheet",
+    "imports": [
+      "_vendor-BdOA6Faw.js",
+      "_share-2-DrnmGR6z.js",
+      "_app-CtXz6dLH.js",
+      "_AppDialog--_UKM1ii.js"
+    ],
+    "css": [
+      "assets/TripSheet-9a_bte2l.css"
+    ]
+  },
+  "_app-CtXz6dLH.js": {
+    "file": "assets/app-CtXz6dLH.js",
+    "name": "app",
+    "imports": [
+      "_vendor-BdOA6Faw.js"
+    ],
+    "dynamicImports": [
+      "node_modules/workbox-window/build/workbox-window.prod.es5.mjs",
+      "src/ui/settings/SettingsDialog.vue",
+      "src/ui/i18n/locales/de.json",
+      "src/ui/i18n/locales/en.json",
+      "src/ui/i18n/locales/fr.json",
+      "src/ui/i18n/locales/it.json",
+      "src/ui/plan/TripSheet.vue",
+      "src/ui/routes/LinkImportDialog.vue",
+      "src/ui/now/PinnedCard.vue",
+      "src/ui/now/RideCard.vue",
+      "src/ui/views/RouteEditorView.vue",
+      "src/ui/views/PlanView.vue",
+      "src/ui/views/RoutesView.vue",
+      "src/ui/views/ImportView.vue"
+    ],
+    "css": [
+      "assets/app-DR25-AH-.css"
+    ],
+    "assets": [
+      "assets/geist-cyrillic-ext-wght-normal-DjL33-gN.woff2",
+      "assets/geist-cyrillic-wght-normal-BEAKL7Jp.woff2",
+      "assets/geist-vietnamese-wght-normal-6IgcOCM7.woff2",
+      "assets/geist-latin-ext-wght-normal-DC-KSUi6.woff2",
+      "assets/geist-latin-wght-normal-BgDaEnEv.woff2"
+    ]
+  },
+  "_app-DR25-AH-.css": {
+    "file": "assets/app-DR25-AH-.css",
+    "src": "_app-DR25-AH-.css"
+  },
+  "_copy-BwqZvKJ9.js": {
+    "file": "assets/copy-BwqZvKJ9.js",
+    "name": "copy",
+    "imports": [
+      "_vendor-BdOA6Faw.js"
+    ]
+  },
+  "_list-details-BwpoP24g.js": {
+    "file": "assets/list-details-BwpoP24g.js",
+    "name": "list-details",
+    "imports": [
+      "_vendor-BdOA6Faw.js"
+    ]
+  },
+  "_map-pin-CsSjuSI6.js": {
+    "file": "assets/map-pin-CsSjuSI6.js",
+    "name": "map-pin",
+    "imports": [
+      "_vendor-BdOA6Faw.js"
+    ]
+  },
+  "_plus-DPMDAGtq.js": {
+    "file": "assets/plus-DPMDAGtq.js",
+    "name": "plus",
+    "imports": [
+      "_vendor-BdOA6Faw.js"
+    ]
+  },
+  "_route-sharing-xZsiq2lw.js": {
+    "file": "assets/route-sharing-xZsiq2lw.js",
+    "name": "route-sharing",
+    "imports": [
+      "_app-CtXz6dLH.js"
+    ]
+  },
+  "_share-2-DrnmGR6z.js": {
+    "file": "assets/share-2-DrnmGR6z.js",
+    "name": "share-2",
+    "imports": [
+      "_vendor-BdOA6Faw.js"
+    ]
+  },
+  "_use-search-BGdhUves.js": {
+    "file": "assets/use-search-BGdhUves.js",
+    "name": "use-search",
+    "imports": [
+      "_vendor-BdOA6Faw.js",
+      "_app-CtXz6dLH.js"
+    ],
+    "css": [
+      "assets/use-search-t-s-PdGo.css"
+    ]
+  },
+  "_use-search-t-s-PdGo.css": {
+    "file": "assets/use-search-t-s-PdGo.css",
+    "src": "_use-search-t-s-PdGo.css"
+  },
+  "_vendor-BdOA6Faw.js": {
+    "file": "assets/vendor-BdOA6Faw.js",
+    "name": "vendor"
+  },
+  "index.html": {
+    "file": "assets/index-Dyy29x7I.js",
+    "name": "index",
+    "src": "index.html",
+    "isEntry": true,
+    "imports": [
+      "_app-CtXz6dLH.js"
+    ]
+  },
+  "node_modules/@fontsource-variable/geist/files/geist-cyrillic-ext-wght-normal.woff2": {
+    "file": "assets/geist-cyrillic-ext-wght-normal-DjL33-gN.woff2",
+    "src": "node_modules/@fontsource-variable/geist/files/geist-cyrillic-ext-wght-normal.woff2"
+  },
+  "node_modules/@fontsource-variable/geist/files/geist-cyrillic-wght-normal.woff2": {
+    "file": "assets/geist-cyrillic-wght-normal-BEAKL7Jp.woff2",
+    "src": "node_modules/@fontsource-variable/geist/files/geist-cyrillic-wght-normal.woff2"
+  },
+  "node_modules/@fontsource-variable/geist/files/geist-latin-ext-wght-normal.woff2": {
+    "file": "assets/geist-latin-ext-wght-normal-DC-KSUi6.woff2",
+    "src": "node_modules/@fontsource-variable/geist/files/geist-latin-ext-wght-normal.woff2"
+  },
+  "node_modules/@fontsource-variable/geist/files/geist-latin-wght-normal.woff2": {
+    "file": "assets/geist-latin-wght-normal-BgDaEnEv.woff2",
+    "src": "node_modules/@fontsource-variable/geist/files/geist-latin-wght-normal.woff2"
+  },
+  "node_modules/@fontsource-variable/geist/files/geist-vietnamese-wght-normal.woff2": {
+    "file": "assets/geist-vietnamese-wght-normal-6IgcOCM7.woff2",
+    "src": "node_modules/@fontsource-variable/geist/files/geist-vietnamese-wght-normal.woff2"
+  },
+  "node_modules/lean-qr/nano.mjs": {
+    "file": "assets/nano-Dr9ICXV-.js",
+    "name": "nano",
+    "src": "node_modules/lean-qr/nano.mjs",
+    "isDynamicEntry": true
+  },
+  "node_modules/workbox-window/build/workbox-window.prod.es5.mjs": {
+    "file": "assets/workbox-window.prod.es5-Bd17z0YL.js",
+    "name": "workbox-window.prod.es5",
+    "src": "node_modules/workbox-window/build/workbox-window.prod.es5.mjs",
+    "isDynamicEntry": true
+  },
+  "src/ui/i18n/locales/de.json": {
+    "file": "assets/de-DWHz5LLc.js",
+    "name": "de",
+    "src": "src/ui/i18n/locales/de.json",
+    "isDynamicEntry": true
+  },
+  "src/ui/i18n/locales/en.json": {
+    "file": "assets/en-Dh-bsnKK.js",
+    "name": "en",
+    "src": "src/ui/i18n/locales/en.json",
+    "isDynamicEntry": true
+  },
+  "src/ui/i18n/locales/fr.json": {
+    "file": "assets/fr-BvvlyEvK.js",
+    "name": "fr",
+    "src": "src/ui/i18n/locales/fr.json",
+    "isDynamicEntry": true
+  },
+  "src/ui/i18n/locales/it.json": {
+    "file": "assets/it-DujLL1j7.js",
+    "name": "it",
+    "src": "src/ui/i18n/locales/it.json",
+    "isDynamicEntry": true
+  },
+  "src/ui/now/PinnedCard.vue": {
+    "file": "assets/PinnedCard-160FWq17.js",
+    "name": "PinnedCard",
+    "src": "src/ui/now/PinnedCard.vue",
+    "isDynamicEntry": true,
+    "imports": [
+      "_vendor-BdOA6Faw.js",
+      "_list-details-BwpoP24g.js",
+      "_TripSheet-BKiZ4zoL.js",
+      "_app-CtXz6dLH.js"
+    ],
+    "css": [
+      "assets/PinnedCard-BorohXAm.css"
+    ]
+  },
+  "src/ui/now/RideCard.vue": {
+    "file": "assets/RideCard-BCHQuYht.js",
+    "name": "RideCard",
+    "src": "src/ui/now/RideCard.vue",
+    "isDynamicEntry": true,
+    "imports": [
+      "_vendor-BdOA6Faw.js",
+      "_list-details-BwpoP24g.js",
+      "_app-CtXz6dLH.js",
+      "_TripSheet-BKiZ4zoL.js"
+    ],
+    "css": [
+      "assets/RideCard-B83_JkWN.css"
+    ]
+  },
+  "src/ui/plan/TripSheet.vue": {
+    "file": "assets/TripSheet-C1ouDszI.js",
+    "name": "TripSheet",
+    "src": "src/ui/plan/TripSheet.vue",
+    "isDynamicEntry": true,
+    "imports": [
+      "_TripSheet-BKiZ4zoL.js"
+    ]
+  },
+  "src/ui/routes/LinkImportDialog.vue": {
+    "file": "assets/LinkImportDialog-Bzrz6Vco.js",
+    "name": "LinkImportDialog",
+    "src": "src/ui/routes/LinkImportDialog.vue",
+    "isDynamicEntry": true,
+    "imports": [
+      "_vendor-BdOA6Faw.js",
+      "_AppDialog--_UKM1ii.js",
+      "_app-CtXz6dLH.js",
+      "_TextField-BSII0ZHM.js"
+    ]
+  },
+  "src/ui/routes/ShareDialog.vue": {
+    "file": "assets/ShareDialog-BTevhwvS.js",
+    "name": "ShareDialog",
+    "src": "src/ui/routes/ShareDialog.vue",
+    "isDynamicEntry": true,
+    "imports": [
+      "_vendor-BdOA6Faw.js",
+      "_app-CtXz6dLH.js",
+      "_copy-BwqZvKJ9.js",
+      "_share-2-DrnmGR6z.js",
+      "_route-sharing-xZsiq2lw.js",
+      "_AppDialog--_UKM1ii.js"
+    ],
+    "dynamicImports": [
+      "node_modules/lean-qr/nano.mjs"
+    ],
+    "css": [
+      "assets/ShareDialog-kjP24Pte.css"
+    ]
+  },
+  "src/ui/settings/SettingsDialog.vue": {
+    "file": "assets/SettingsDialog-BlXTF6nE.js",
+    "name": "SettingsDialog",
+    "src": "src/ui/settings/SettingsDialog.vue",
+    "isDynamicEntry": true,
+    "imports": [
+      "_vendor-BdOA6Faw.js",
+      "_app-CtXz6dLH.js",
+      "_map-pin-CsSjuSI6.js",
+      "_AppDialog--_UKM1ii.js"
+    ],
+    "css": [
+      "assets/SettingsDialog-f4iebzbV.css"
+    ]
+  },
+  "src/ui/views/ImportView.vue": {
+    "file": "assets/ImportView-f9kvRFx0.js",
+    "name": "ImportView",
+    "src": "src/ui/views/ImportView.vue",
+    "isDynamicEntry": true,
+    "imports": [
+      "_vendor-BdOA6Faw.js",
+      "_route-sharing-xZsiq2lw.js",
+      "_app-CtXz6dLH.js"
+    ],
+    "css": [
+      "assets/ImportView-C7CKm5BM.css"
+    ]
+  },
+  "src/ui/views/PlanView.vue": {
+    "file": "assets/PlanView-DKGmGdiW.js",
+    "name": "PlanView",
+    "src": "src/ui/views/PlanView.vue",
+    "isDynamicEntry": true,
+    "imports": [
+      "_vendor-BdOA6Faw.js",
+      "_app-CtXz6dLH.js",
+      "_list-details-BwpoP24g.js",
+      "_TripSheet-BKiZ4zoL.js",
+      "_use-search-BGdhUves.js",
+      "_map-pin-CsSjuSI6.js"
+    ],
+    "css": [
+      "assets/PlanView-BfDl2tbL.css"
+    ]
+  },
+  "src/ui/views/RouteEditorView.vue": {
+    "file": "assets/RouteEditorView-DHkaPIKW.js",
+    "name": "RouteEditorView",
+    "src": "src/ui/views/RouteEditorView.vue",
+    "isDynamicEntry": true,
+    "imports": [
+      "_vendor-BdOA6Faw.js",
+      "_app-CtXz6dLH.js",
+      "_plus-DPMDAGtq.js",
+      "_TextField-BSII0ZHM.js",
+      "_use-search-BGdhUves.js",
+      "_map-pin-CsSjuSI6.js",
+      "_copy-BwqZvKJ9.js"
+    ],
+    "css": [
+      "assets/RouteEditorView-EdwOcCXg.css"
+    ]
+  },
+  "src/ui/views/RoutesView.vue": {
+    "file": "assets/RoutesView-Nm_cW84-.js",
+    "name": "RoutesView",
+    "src": "src/ui/views/RoutesView.vue",
+    "isDynamicEntry": true,
+    "imports": [
+      "_vendor-BdOA6Faw.js",
+      "_app-CtXz6dLH.js",
+      "_map-pin-CsSjuSI6.js",
+      "_plus-DPMDAGtq.js",
+      "_share-2-DrnmGR6z.js"
+    ],
+    "dynamicImports": [
+      "src/ui/routes/ShareDialog.vue",
+      "src/ui/routes/LinkImportDialog.vue"
+    ],
+    "css": [
+      "assets/RoutesView-CF6hHgrX.css"
+    ]
+  }
+}
