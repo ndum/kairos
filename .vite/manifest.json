@@ -1,18 +1,18 @@
 {
-  "_AppDialog-BDXvVrt3.js": {
-    "file": "assets/AppDialog-BDXvVrt3.js",
+  "_AppDialog-BHbRvOm3.css": {
+    "file": "assets/AppDialog-BHbRvOm3.css",
+    "src": "_AppDialog-BHbRvOm3.css"
+  },
+  "_AppDialog-DWNG1Pd_.js": {
+    "file": "assets/AppDialog-DWNG1Pd_.js",
     "name": "AppDialog",
     "imports": [
       "_vendor-BdOA6Faw.js",
-      "_app-Is_JTJem.js"
+      "_app-BL34rqGn.js"
     ],
     "css": [
       "assets/AppDialog-BHbRvOm3.css"
     ]
-  },
-  "_AppDialog-BHbRvOm3.css": {
-    "file": "assets/AppDialog-BHbRvOm3.css",
-    "src": "_AppDialog-BHbRvOm3.css"
   },
   "_TextField-BSII0ZHM.js": {
     "file": "assets/TextField-BSII0ZHM.js",
@@ -25,25 +25,21 @@
     "file": "assets/TripSheet-9a_bte2l.css",
     "src": "_TripSheet-9a_bte2l.css"
   },
-  "_TripSheet-BAoPnVvJ.js": {
-    "file": "assets/TripSheet-BAoPnVvJ.js",
+  "_TripSheet-Bze33khq.js": {
+    "file": "assets/TripSheet-Bze33khq.js",
     "name": "TripSheet",
     "imports": [
       "_vendor-BdOA6Faw.js",
       "_share-2-DrnmGR6z.js",
-      "_app-Is_JTJem.js",
-      "_AppDialog-BDXvVrt3.js"
+      "_app-BL34rqGn.js",
+      "_AppDialog-DWNG1Pd_.js"
     ],
     "css": [
       "assets/TripSheet-9a_bte2l.css"
     ]
   },
-  "_app-BXCIGJb5.css": {
-    "file": "assets/app-BXCIGJb5.css",
-    "src": "_app-BXCIGJb5.css"
-  },
-  "_app-Is_JTJem.js": {
-    "file": "assets/app-Is_JTJem.js",
+  "_app-BL34rqGn.js": {
+    "file": "assets/app-BL34rqGn.js",
     "name": "app",
     "imports": [
       "_vendor-BdOA6Faw.js"
@@ -75,6 +71,10 @@
       "assets/geist-latin-wght-normal-BgDaEnEv.woff2"
     ]
   },
+  "_app-BXCIGJb5.css": {
+    "file": "assets/app-BXCIGJb5.css",
+    "src": "_app-BXCIGJb5.css"
+  },
   "_copy-BwqZvKJ9.js": {
     "file": "assets/copy-BwqZvKJ9.js",
     "name": "copy",
@@ -103,11 +103,11 @@
       "_vendor-BdOA6Faw.js"
     ]
   },
-  "_route-sharing-CcJZg3Ol.js": {
-    "file": "assets/route-sharing-CcJZg3Ol.js",
+  "_route-sharing-DaEG_V7j.js": {
+    "file": "assets/route-sharing-DaEG_V7j.js",
     "name": "route-sharing",
     "imports": [
-      "_app-Is_JTJem.js"
+      "_app-BL34rqGn.js"
     ]
   },
   "_share-2-DrnmGR6z.js": {
@@ -117,12 +117,12 @@
       "_vendor-BdOA6Faw.js"
     ]
   },
-  "_use-search-BtWFzIvV.js": {
-    "file": "assets/use-search-BtWFzIvV.js",
+  "_use-search-Bziu4mf7.js": {
+    "file": "assets/use-search-Bziu4mf7.js",
     "name": "use-search",
     "imports": [
       "_vendor-BdOA6Faw.js",
-      "_app-Is_JTJem.js"
+      "_app-BL34rqGn.js"
     ],
     "css": [
       "assets/use-search-t-s-PdGo.css"
@@ -137,12 +137,12 @@
     "name": "vendor"
   },
   "index.html": {
-    "file": "assets/index-CNfy7yT9.js",
+    "file": "assets/index-Nwv-eoc6.js",
     "name": "index",
     "src": "index.html",
     "isEntry": true,
     "imports": [
-      "_app-Is_JTJem.js"
+      "_app-BL34rqGn.js"
     ]
   },
   "node_modules/@fontsource-variable/geist/files/geist-cyrillic-ext-wght-normal.woff2": {
@@ -178,92 +178,92 @@
     "isDynamicEntry": true
   },
   "src/ui/i18n/locales/de.json": {
-    "file": "assets/de-BdKgIr27.js",
+    "file": "assets/de-DWHz5LLc.js",
     "name": "de",
     "src": "src/ui/i18n/locales/de.json",
     "isDynamicEntry": true
   },
   "src/ui/i18n/locales/en.json": {
-    "file": "assets/en-B4saRWiA.js",
+    "file": "assets/en-Dh-bsnKK.js",
     "name": "en",
     "src": "src/ui/i18n/locales/en.json",
     "isDynamicEntry": true
   },
   "src/ui/i18n/locales/fr.json": {
-    "file": "assets/fr-JPKqDNb3.js",
+    "file": "assets/fr-BvvlyEvK.js",
     "name": "fr",
     "src": "src/ui/i18n/locales/fr.json",
     "isDynamicEntry": true
   },
   "src/ui/i18n/locales/it.json": {
-    "file": "assets/it-D-ioAhEx.js",
+    "file": "assets/it-DujLL1j7.js",
     "name": "it",
     "src": "src/ui/i18n/locales/it.json",
     "isDynamicEntry": true
   },
   "src/ui/now/PinnedCard.vue": {
-    "file": "assets/PinnedCard-BhAdUP9o.js",
+    "file": "assets/PinnedCard-ek30nUbE.js",
     "name": "PinnedCard",
     "src": "src/ui/now/PinnedCard.vue",
     "isDynamicEntry": true,
     "imports": [
       "_vendor-BdOA6Faw.js",
       "_list-details-BwpoP24g.js",
-      "_TripSheet-BAoPnVvJ.js",
-      "_app-Is_JTJem.js"
+      "_TripSheet-Bze33khq.js",
+      "_app-BL34rqGn.js"
     ],
     "css": [
       "assets/PinnedCard-BorohXAm.css"
     ]
   },
   "src/ui/now/RideCard.vue": {
-    "file": "assets/RideCard-BDvwLKqN.js",
+    "file": "assets/RideCard-1gm3jacs.js",
     "name": "RideCard",
     "src": "src/ui/now/RideCard.vue",
     "isDynamicEntry": true,
     "imports": [
       "_vendor-BdOA6Faw.js",
       "_list-details-BwpoP24g.js",
-      "_app-Is_JTJem.js",
-      "_TripSheet-BAoPnVvJ.js"
+      "_app-BL34rqGn.js",
+      "_TripSheet-Bze33khq.js"
     ],
     "css": [
       "assets/RideCard-B83_JkWN.css"
     ]
   },
   "src/ui/plan/TripSheet.vue": {
-    "file": "assets/TripSheet-BLHcnX1o.js",
+    "file": "assets/TripSheet-D0m3nV63.js",
     "name": "TripSheet",
     "src": "src/ui/plan/TripSheet.vue",
     "isDynamicEntry": true,
     "imports": [
-      "_TripSheet-BAoPnVvJ.js"
+      "_TripSheet-Bze33khq.js"
     ]
   },
   "src/ui/routes/LinkImportDialog.vue": {
-    "file": "assets/LinkImportDialog-D_RcO0vl.js",
+    "file": "assets/LinkImportDialog-9Ub88ESs.js",
     "name": "LinkImportDialog",
     "src": "src/ui/routes/LinkImportDialog.vue",
     "isDynamicEntry": true,
     "imports": [
       "_vendor-BdOA6Faw.js",
-      "_AppDialog-BDXvVrt3.js",
-      "_app-Is_JTJem.js",
+      "_AppDialog-DWNG1Pd_.js",
+      "_app-BL34rqGn.js",
       "_TextField-BSII0ZHM.js"
     ]
   },
   "src/ui/routes/ShareDialog.vue": {
-    "file": "assets/ShareDialog-DmW01mvS.js",
+    "file": "assets/ShareDialog-Dt8hpiVc.js",
     "name": "ShareDialog",
     "src": "src/ui/routes/ShareDialog.vue",
     "isDynamicEntry": true,
     "imports": [
       "_vendor-BdOA6Faw.js",
-      "_app-Is_JTJem.js",
+      "_app-BL34rqGn.js",
       "_copy-BwqZvKJ9.js",
       "_share-2-DrnmGR6z.js",
-      "_route-sharing-CcJZg3Ol.js",
-      "_AppDialog-BDXvVrt3.js"
+      "_route-sharing-DaEG_V7j.js",
+      "_AppDialog-DWNG1Pd_.js"
     ],
     "dynamicImports": [
       "node_modules/lean-qr/nano.mjs"
@@ -273,62 +273,62 @@
     ]
   },
   "src/ui/settings/SettingsDialog.vue": {
-    "file": "assets/SettingsDialog-qlACuZEp.js",
+    "file": "assets/SettingsDialog-C7cXiiNt.js",
     "name": "SettingsDialog",
     "src": "src/ui/settings/SettingsDialog.vue",
     "isDynamicEntry": true,
     "imports": [
       "_vendor-BdOA6Faw.js",
-      "_app-Is_JTJem.js",
+      "_app-BL34rqGn.js",
       "_map-pin-CsSjuSI6.js",
-      "_AppDialog-BDXvVrt3.js"
+      "_AppDialog-DWNG1Pd_.js"
     ],
     "css": [
       "assets/SettingsDialog-f4iebzbV.css"
     ]
   },
   "src/ui/views/ImportView.vue": {
-    "file": "assets/ImportView-Cq3YF6z-.js",
+    "file": "assets/ImportView-DMlLodq4.js",
     "name": "ImportView",
     "src": "src/ui/views/ImportView.vue",
     "isDynamicEntry": true,
     "imports": [
       "_vendor-BdOA6Faw.js",
-      "_route-sharing-CcJZg3Ol.js",
-      "_app-Is_JTJem.js"
+      "_route-sharing-DaEG_V7j.js",
+      "_app-BL34rqGn.js"
     ],
     "css": [
       "assets/ImportView-C7CKm5BM.css"
     ]
   },
   "src/ui/views/PlanView.vue": {
-    "file": "assets/PlanView-B5Bn92U4.js",
+    "file": "assets/PlanView-CV9Go_DO.js",
     "name": "PlanView",
     "src": "src/ui/views/PlanView.vue",
     "isDynamicEntry": true,
     "imports": [
       "_vendor-BdOA6Faw.js",
-      "_app-Is_JTJem.js",
+      "_app-BL34rqGn.js",
       "_list-details-BwpoP24g.js",
-      "_TripSheet-BAoPnVvJ.js",
-      "_use-search-BtWFzIvV.js",
+      "_TripSheet-Bze33khq.js",
+      "_use-search-Bziu4mf7.js",
       "_map-pin-CsSjuSI6.js"
     ],
     "css": [
-      "assets/PlanView-QLQPJcyj.css"
+      "assets/PlanView-Bd_fKHUi.css"
     ]
   },
   "src/ui/views/RouteEditorView.vue": {
-    "file": "assets/RouteEditorView-BkaGdrc-.js",
+    "file": "assets/RouteEditorView-B2Qe52sY.js",
     "name": "RouteEditorView",
     "src": "src/ui/views/RouteEditorView.vue",
     "isDynamicEntry": true,
     "imports": [
       "_vendor-BdOA6Faw.js",
-      "_app-Is_JTJem.js",
+      "_app-BL34rqGn.js",
       "_plus-DPMDAGtq.js",
       "_TextField-BSII0ZHM.js",
-      "_use-search-BtWFzIvV.js",
+      "_use-search-Bziu4mf7.js",
       "_map-pin-CsSjuSI6.js",
       "_copy-BwqZvKJ9.js"
     ],
@@ -337,13 +337,13 @@
     ]
   },
   "src/ui/views/RoutesView.vue": {
-    "file": "assets/RoutesView-Bk7rXct9.js",
+    "file": "assets/RoutesView-BZMENZMW.js",
     "name": "RoutesView",
     "src": "src/ui/views/RoutesView.vue",
     "isDynamicEntry": true,
     "imports": [
       "_vendor-BdOA6Faw.js",
-      "_app-Is_JTJem.js",
+      "_app-BL34rqGn.js",
       "_map-pin-CsSjuSI6.js",
       "_plus-DPMDAGtq.js",
       "_share-2-DrnmGR6z.js"
