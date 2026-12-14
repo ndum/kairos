@@ -3,7 +3,7 @@ import { onMounted, useId, useTemplateRef, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import IconX from '~icons/tabler/x'
 
-import IconButton from './IconButton.vue'
+import { useAppearance } from '../composables/use-appearance'
 
 // A modal dialog on top of the native <dialog> element, which traps the focus, closes with
 // Escape and makes the rest of the page inert. It opens as a sheet from the bottom on phones,
@@ -11,19 +11,51 @@ import IconButton from './IconButton.vue'
 
 const open = defineModel<boolean>('open', { required: true })
 
-withDefaults(defineProps<{ title: string; placement?: 'center' | 'side' }>(), {
+const props = withDefaults(defineProps<{ title: string; placement?: 'center' | 'side' }>(), {
   placement: 'center',
 })
 
 const { t } = useI18n()
+const { still } = useAppearance()
 const titleId = useId()
 const dialog = useTemplateRef<HTMLDialogElement>('dialog')
+
+/** Longest time the dialog waits for its exit before it closes anyway. */
+const EXIT_LIMIT = 300
+
+/**
+ * Plays the exit and closes the dialog at its end. A transition of `display` would keep the
+ * closed dialog on top of the page, which WebKit does not always end, so the exit is an
+ * animation and the dialog closes at the latest after a short limit.
+ */
+async function leave(element: HTMLDialogElement): Promise<void> {
+  if (!still.value && typeof element.animate === 'function') {
+    const aside = props.placement === 'side' && matchMedia('(min-width: 900px)').matches
+    const exit = element.animate(
+      [
+        { opacity: 1, translate: '0 0' },
+        { opacity: 0, translate: aside ? '2rem 0' : '0 2rem' },
+      ],
+      { duration: 200, easing: 'ease-in', fill: 'forwards' },
+    )
+    const limit = new Promise((resolve) => setTimeout(resolve, EXIT_LIMIT))
+    await Promise.race([exit.finished.catch(() => undefined), limit])
+  }
+  // Opened again in the meantime.
+  if (open.value) return
+  element.close()
+  for (const animation of element.getAnimations()) animation.cancel()
+}
 
 function sync(isOpen: boolean): void {
   const element = dialog.value
   if (!element) return
-  if (isOpen && !element.open) element.showModal()
-  if (!isOpen && element.open) element.close()
+  if (isOpen) {
+    for (const animation of element.getAnimations()) animation.cancel()
+    if (!element.open) element.showModal()
+  } else if (element.open) {
+    void leave(element)
+  }
 }
 
 watch(open, sync, { flush: 'post' })
@@ -51,16 +83,29 @@ function closeOnBackdrop(event: MouseEvent): void {
     class="app-dialog"
     :class="placement"
     :aria-labelledby="titleId"
+    @cancel.prevent="open = false"
     @close="open = false"
     @click="closeOnBackdrop"
   >
-    <div class="flex items-start justify-between gap-4">
-      <h2 :id="titleId" class="pt-1.5 text-2xl font-semibold tracking-tight text-balance">
+    <div class="head">
+      <!-- The title takes the focus on opening, so the close button shows no ring at first. -->
+      <h2
+        :id="titleId"
+        tabindex="-1"
+        autofocus
+        class="pt-1 text-2xl font-semibold tracking-tight text-balance outline-none"
+      >
         {{ title }}
       </h2>
-      <IconButton class="-mt-1 -mr-2" :label="t('dialog.close')" @click="open = false">
+      <button
+        type="button"
+        class="close"
+        :aria-label="t('dialog.close')"
+        :title="t('dialog.close')"
+        @click="open = false"
+      >
         <IconX aria-hidden="true" />
-      </IconButton>
+      </button>
     </div>
     <slot />
   </dialog>
@@ -87,9 +132,7 @@ function closeOnBackdrop(event: MouseEvent): void {
   translate: 0 2rem;
   transition:
     opacity 0.25s,
-    translate 0.4s cubic-bezier(0.2, 0.8, 0.2, 1),
-    overlay 0.4s allow-discrete,
-    display 0.4s allow-discrete;
+    translate 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
 .app-dialog[open] {
@@ -100,21 +143,10 @@ function closeOnBackdrop(event: MouseEvent): void {
   translate: 0 0;
 }
 
+/* Only the colour fades. A blur behind the dialog costs much on phones. */
 .app-dialog::backdrop {
-  background: rgb(8 10 36 / 0);
-  -webkit-backdrop-filter: blur(0);
-  backdrop-filter: blur(0);
-  transition:
-    background-color 0.3s,
-    backdrop-filter 0.3s,
-    overlay 0.4s allow-discrete,
-    display 0.4s allow-discrete;
-}
-
-.app-dialog[open]::backdrop {
-  background: rgb(8 10 36 / 0.4);
-  -webkit-backdrop-filter: blur(4px);
-  backdrop-filter: blur(4px);
+  background: rgb(8 10 36 / 0.45);
+  transition: background-color 0.3s;
 }
 
 @starting-style {
@@ -125,8 +157,42 @@ function closeOnBackdrop(event: MouseEvent): void {
 
   .app-dialog[open]::backdrop {
     background: rgb(8 10 36 / 0);
-    -webkit-backdrop-filter: blur(0);
-    backdrop-filter: blur(0);
+  }
+}
+
+/* The title and the close button stay in view while the content scrolls below them. */
+.head {
+  position: sticky;
+  z-index: 1;
+  top: -1.25rem;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: -1.25rem -1rem 0;
+  padding: 1.25rem 1rem 0.5rem;
+  background: var(--color-sheet);
+}
+
+.close {
+  display: grid;
+  width: 2.75rem;
+  height: 2.75rem;
+  flex: none;
+  place-items: center;
+  border-radius: 9999px;
+  background: var(--color-group);
+  color: var(--color-ink-muted);
+  font-size: 1.25rem;
+  transition:
+    background-color 0.2s,
+    color 0.2s;
+}
+
+@media (hover: hover) {
+  .close:hover {
+    background: var(--color-press);
+    color: var(--color-ink);
   }
 }
 
@@ -135,6 +201,12 @@ function closeOnBackdrop(event: MouseEvent): void {
     margin: auto;
     border-radius: var(--radius-card);
     padding: 1.75rem;
+  }
+
+  .head {
+    top: -1.75rem;
+    margin: -1.75rem -1.75rem 0;
+    padding: 1.75rem 1.75rem 0.5rem;
   }
 }
 
@@ -149,6 +221,12 @@ function closeOnBackdrop(event: MouseEvent): void {
     padding: 1.5rem 1.375rem 2rem;
     box-shadow: -18px 0 50px rgb(10 11 30 / 0.25);
     translate: 2rem 0;
+  }
+
+  .app-dialog.side .head {
+    top: -1.5rem;
+    margin: -1.5rem -1.375rem 0;
+    padding: 1.5rem 1.375rem 0.5rem;
   }
 
   .app-dialog.side[open] {
