@@ -30,6 +30,8 @@ export function createAppI18n(
   locale: Locale = resolveLocale(storedPreference(), navigator.languages),
 ) {
   return createI18n<[MessageSchema], Locale, false>({
+    // Version 11 still starts in legacy mode by default; the option goes away with version 12.
+    // eslint-disable-next-line @typescript-eslint/no-deprecated
     legacy: false,
     locale,
     fallbackLocale: false,
