@@ -119,6 +119,26 @@ test('opens the details of a later trip and pins it', async () => {
   await expect.element(screen.getByRole('region', { name: 'Gemerkte Fahrt' })).toBeVisible()
 })
 
+test('leaves nothing over the board once the details are closed', async () => {
+  const screen = await renderWithApp(NowView, { routes: [commute], timetable: timetable(morning) })
+
+  await screen
+    .getByRole('region', { name: 'Danach' })
+    .getByRole('button', { name: /07:24/ })
+    .click()
+  const sheet = screen.getByRole('dialog', { name: 'Losgehen um 07:24' })
+  await expect.element(sheet).toBeVisible()
+  await sheet.getByRole('button', { name: 'Schliessen' }).click()
+
+  // A closed dialog that is still laid out takes the scroll gestures on the iPhone.
+  await expect
+    .poll(() => {
+      const dialog = document.querySelector('dialog')
+      return dialog && { open: dialog.open, display: getComputedStyle(dialog).display }
+    })
+    .toEqual({ open: false, display: 'none' })
+})
+
 test('lets the route prefer the lines of a trip from its details', async () => {
   const open = route('open', 'Commute', [home, office])
   const screen = await renderWithApp(NowView, { routes: [open], timetable: timetable(morning) })

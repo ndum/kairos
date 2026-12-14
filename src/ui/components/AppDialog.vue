@@ -81,7 +81,7 @@ function closeOnBackdrop(event: MouseEvent): void {
   <dialog
     ref="dialog"
     class="app-dialog"
-    :class="placement"
+    :data-placement="placement"
     :aria-labelledby="titleId"
     @cancel.prevent="open = false"
     @close="open = false"
@@ -133,6 +133,16 @@ function closeOnBackdrop(event: MouseEvent): void {
   transition:
     opacity 0.25s,
     translate 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/*
+ * The root of a component also takes the styles of its parent, so a class of the parent with
+ * the same name could show the closed dialog. It would then lie unseen over the page and take
+ * the scroll gestures on the iPhone. The placement is therefore an attribute, and the closed
+ * dialog is hidden on purpose.
+ */
+.app-dialog:not([open]) {
+  display: none;
 }
 
 .app-dialog[open] {
@@ -212,7 +222,7 @@ function closeOnBackdrop(event: MouseEvent): void {
 
 /* At the right edge of large screens, the page stays in view next to the dialog. */
 @media (min-width: 900px) {
-  .app-dialog.side {
+  .app-dialog[data-placement='side'] {
     width: 27.5rem;
     height: 100dvh;
     max-height: 100dvh;
@@ -223,18 +233,18 @@ function closeOnBackdrop(event: MouseEvent): void {
     translate: 2rem 0;
   }
 
-  .app-dialog.side .head {
+  .app-dialog[data-placement='side'] .head {
     top: -1.5rem;
     margin: -1.5rem -1.375rem 0;
     padding: 1.5rem 1.375rem 0.5rem;
   }
 
-  .app-dialog.side[open] {
+  .app-dialog[data-placement='side'][open] {
     translate: 0 0;
   }
 
   @starting-style {
-    .app-dialog.side[open] {
+    .app-dialog[data-placement='side'][open] {
       translate: 2rem 0;
     }
   }
