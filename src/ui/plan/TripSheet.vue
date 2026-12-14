@@ -84,18 +84,19 @@ function addToCalendar(): void {
       <ItineraryBar :segments />
       <TripTimeline :trip :ends />
     </div>
-    <div v-if="canPin || canPrefer" class="grid grid-cols-2 gap-2.5">
+    <!-- The long labels of keeping a trip and preferring its lines take a row each. -->
+    <div class="grid grid-cols-2 gap-2.5">
       <BaseButton
         v-if="canPin"
         :variant="pinned ? 'secondary' : 'primary'"
-        :class="{ 'col-span-2': !canPrefer }"
+        class="col-span-2"
         @click="pinned ? emit('unpin') : emit('pin')"
       >
         <IconPinnedOff v-if="pinned" aria-hidden="true" />
         <IconPinned v-else aria-hidden="true" />
         {{ pinned ? t('plan.unpin') : t('plan.pin') }}
       </BaseButton>
-      <BaseButton v-if="canPrefer" :class="{ 'col-span-2': !canPin }" @click="emit('prefer')">
+      <BaseButton v-if="canPrefer" class="col-span-2" @click="emit('prefer')">
         <IconStar aria-hidden="true" />
         {{ t('plan.prefer') }}
       </BaseButton>

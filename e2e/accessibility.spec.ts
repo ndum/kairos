@@ -16,6 +16,14 @@ async function violations(page: Page, scope?: string): Promise<string[]> {
     'wcag21aa',
     'wcag22aa',
   ])
+  // A dialog fades in, and its colours count only once it is fully there.
+  if (scope) {
+    await page
+      .locator(scope)
+      .evaluate((element) =>
+        Promise.all(element.getAnimations({ subtree: true }).map(({ finished }) => finished)),
+      )
+  }
   const results = await (scope ? builder.include(scope) : builder).analyze()
   return results.violations.map(
     ({ id, nodes }) => `${id}: ${nodes.map((node) => node.target.join(' ')).join(', ')}`,

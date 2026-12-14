@@ -275,10 +275,10 @@ const canPrefer = computed(() => {
   gap: clamp(0.875rem, 1.3vw, 2rem);
 }
 
+/* One trip per row, in the order of the leave times. */
 .results {
   display: grid;
   gap: 0.75rem;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr));
 }
 
 @media (min-width: 900px) {
