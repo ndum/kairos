@@ -5,7 +5,7 @@ import { minutes } from '@/domain/time'
 
 import type { NearbyStop } from './place-finder'
 import type { FoundPlace } from './ports/place-search'
-import { NoStopNearby, type QuickTarget, findQuickTargets, placeOf } from './quick-trip'
+import { type QuickTarget, coordinatesOf, findQuickTargets, placeOf } from './quick-trip'
 
 const stop = (name: string): StopRef => ({ id: name, name })
 
@@ -66,47 +66,50 @@ describe('findQuickTargets', () => {
   })
 })
 
-describe('placeOf', () => {
-  it('takes a stop as it is, without a walk', async () => {
-    const stopsNear = vi.fn()
-
-    const place = await placeOf({ kind: 'stop', stop: stop('Liestal') }, { stopsNear })
-
-    expect(place).toEqual({ name: 'Liestal', stop: stop('Liestal'), walk: 0 })
-    expect(stopsNear).not.toHaveBeenCalled()
+describe('coordinatesOf', () => {
+  it('needs no search around a stop', () => {
+    expect(coordinatesOf({ kind: 'stop', stop: stop('Liestal') })).toBeNull()
   })
 
-  it('takes the two closest stops around a place with their walks', async () => {
-    const stopsNear = answer([nearby('Messeplatz', 2), nearby('Badischer Bahnhof', 7)])
+  it('searches around a place and around the position', () => {
+    expect(coordinatesOf({ kind: 'place', place: messeplatz })).toEqual(messeplatz.coordinates)
+    expect(
+      coordinatesOf({ kind: 'position', name: 'Standort', coordinates: messeplatz.coordinates }),
+    ).toEqual(messeplatz.coordinates)
+  })
+})
 
-    const place = await placeOf({ kind: 'place', place: messeplatz }, { stopsNear })
+describe('placeOf', () => {
+  it('takes a stop as it is, without a walk', () => {
+    expect(placeOf({ kind: 'stop', stop: stop('Liestal') }, null)).toEqual({
+      name: 'Liestal',
+      stop: stop('Liestal'),
+      walk: 0,
+    })
+  })
 
-    expect(stopsNear).toHaveBeenCalledWith(messeplatz.coordinates, undefined)
+  it('takes the chosen stop near a place with its walk', () => {
+    const place = placeOf({ kind: 'place', place: messeplatz }, nearby('Badischer Bahnhof', 7))
+
     expect(place).toEqual({
       name: messeplatz.name,
-      stop: stop('Messeplatz'),
-      walk: minutes(2),
-      secondStop: { stop: stop('Badischer Bahnhof'), walk: minutes(7) },
+      stop: stop('Badischer Bahnhof'),
+      walk: minutes(7),
       coordinates: messeplatz.coordinates,
     })
   })
 
-  it('names the position as asked and works with a single stop', async () => {
+  it('names the position as asked', () => {
     const target: QuickTarget = {
       kind: 'position',
       name: 'Standort',
       coordinates: messeplatz.coordinates,
     }
 
-    const place = await placeOf(target, { stopsNear: answer([nearby('Messeplatz', 3)]) })
-
-    expect(place.name).toBe('Standort')
-    expect(place.secondStop).toBeUndefined()
+    expect(placeOf(target, nearby('Messeplatz', 3))?.name).toBe('Standort')
   })
 
-  it('fails when no stop lies nearby', async () => {
-    const target: QuickTarget = { kind: 'place', place: messeplatz }
-
-    await expect(placeOf(target, { stopsNear: answer([]) })).rejects.toBeInstanceOf(NoStopNearby)
+  it('has no place yet while no stop is chosen', () => {
+    expect(placeOf({ kind: 'place', place: messeplatz }, null)).toBeNull()
   })
 })

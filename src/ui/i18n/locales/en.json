@@ -248,7 +248,9 @@
     "stops": {
       "loading": "Looking for stops nearby …",
       "none": "There is no stop near this place.",
-      "failed": "The stops nearby could not be loaded."
+      "failed": "The stops nearby could not be loaded.",
+      "from": "Get on at",
+      "to": "Get off at"
     }
   },
   "routes": {

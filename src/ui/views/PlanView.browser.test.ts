@@ -61,6 +61,41 @@ test('plans once from the position to a stop found by name, without keeping the 
   await expect.element(screen.getByRole('button', { name: 'Merken' })).not.toBeInTheDocument()
 })
 
+test('offers the stops near an address and plans to the one chosen', async () => {
+  const messeplatz = { latitude: 47.5636, longitude: 7.6002 }
+  const source = {
+    ...timetable(),
+    searchStops: vi.fn<TimetablePort['searchStops']>().mockResolvedValue([stop('Riverside')]),
+    stopsNear: vi.fn<TimetablePort['stopsNear']>().mockResolvedValue([
+      { ...stop('Market Square'), coordinates: { latitude: 47.5638, longitude: 7.6004 } },
+      { ...stop('Central'), coordinates: { latitude: 47.5662, longitude: 7.6031 } },
+    ]),
+  }
+  const screen = await renderWithApp(PlanView, {
+    path: '/plan',
+    timetable: source,
+    addresses: {
+      searchPlaces: () =>
+        Promise.resolve([
+          { name: 'Messeplatz 1, 4058 Basel', kind: 'address', coordinates: messeplatz },
+        ]),
+    },
+  })
+
+  await userEvent.fill(screen.getByRole('combobox', { name: 'Von' }), 'Riverside')
+  await screen.getByRole('option', { name: 'Riverside' }).click()
+  await userEvent.fill(screen.getByRole('combobox', { name: 'Nach' }), 'Messeplatz 1')
+  await screen.getByRole('option', { name: 'Messeplatz 1, 4058 Basel' }).click()
+
+  const stops = screen.getByRole('group', { name: 'Aussteigen bei' })
+  await expect.element(stops.getByRole('radio', { name: /Market Square/ })).toBeChecked()
+  await stops.getByRole('radio', { name: /Central/ }).click()
+
+  await expect
+    .poll(() => source.findJourneys.mock.lastCall?.[0].to)
+    .toEqual(expect.objectContaining({ name: 'Central' }))
+})
+
 test('says when the position cannot be used', async () => {
   const screen = await renderWithApp(PlanView, {
     path: '/plan',

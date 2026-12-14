@@ -2,7 +2,9 @@
 import { computed, ref, shallowRef, useId, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import IconCalendarTime from '~icons/tabler/calendar-time'
+import IconArrowsUpDown from '~icons/tabler/arrows-up-down'
 import IconClock from '~icons/tabler/clock'
+import IconCurrentLocation from '~icons/tabler/current-location'
 import IconLoader from '~icons/tabler/loader-2'
 
 import type { PlanMode } from '@/application/planning'
@@ -13,6 +15,7 @@ import type { Trip } from '@/domain/trip'
 
 import BaseButton from '../components/BaseButton.vue'
 import EmptyState from '../components/EmptyState.vue'
+import IconButton from '../components/IconButton.vue'
 import GlassCard from '../components/GlassCard.vue'
 import SegmentedControl from '../components/SegmentedControl.vue'
 import { useDialog } from '../composables/use-dialog'
@@ -22,7 +25,7 @@ import RouteSwitcher from '../now/RouteSwitcher.vue'
 import { useRouteChoice } from '../now/use-route-choice'
 import PlanResult from '../plan/PlanResult.vue'
 import TripSheet from '../plan/TripSheet.vue'
-import QuickTripFields from '../plan/QuickTripFields.vue'
+import QuickEndField from '../plan/QuickEndField.vue'
 import { type PlanInput, usePlan } from '../plan/use-plan'
 import { useQuickTrip } from '../plan/use-quick-trip'
 import { useServices } from '../services'
@@ -77,6 +80,15 @@ const sources = computed(
     ] as const,
 )
 const quick = useQuickTrip()
+const locating = ref(false)
+const positionMessage = ref('')
+
+async function startHere(): Promise<void> {
+  locating.value = true
+  const result = await quick.startHere(t('quick.position.name'))
+  locating.value = false
+  positionMessage.value = result === 'found' ? '' : t(`quick.position.${result}`)
+}
 
 // Kept apart from the time, so a new time does not count as a new trip.
 const ends = computed(() => {
@@ -162,14 +174,48 @@ const canPrefer = computed(() => {
             :options="directions"
           />
         </template>
-        <QuickTripFields
-          v-else-if="source === 'quick'"
-          v-model:from="quick.from.value"
-          v-model:to="quick.to.value"
-          :status="quick.status.value"
-          @swap="quick.swap"
-          @retry="quick.retry"
-        />
+        <template v-else-if="source === 'quick'">
+          <QuickEndField
+            v-model:target="quick.origin.target.value"
+            v-model:stop="quick.origin.stop.value"
+            :label="t('quick.from')"
+            :stops-label="t('quick.stops.from')"
+            :nearby="quick.origin.nearby.value"
+            :status="quick.origin.status.value"
+            @retry="quick.origin.retry"
+          >
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <BaseButton variant="quiet" :disabled="locating" @click="startHere">
+                <IconLoader v-if="locating" aria-hidden="true" class="animate-spin" />
+                <IconCurrentLocation v-else aria-hidden="true" />
+                {{ t('quick.position.set') }}
+              </BaseButton>
+              <IconButton
+                :label="t('quick.swap')"
+                :disabled="!quick.origin.target.value || !quick.destination.target.value"
+                @click="quick.swap"
+              >
+                <IconArrowsUpDown aria-hidden="true" />
+              </IconButton>
+            </div>
+            <p
+              role="status"
+              class="text-sm text-ink-muted"
+              :class="{ 'sr-only': !positionMessage }"
+            >
+              {{ positionMessage }}
+            </p>
+          </QuickEndField>
+          <QuickEndField
+            v-model:target="quick.destination.target.value"
+            v-model:stop="quick.destination.stop.value"
+            :label="t('quick.to')"
+            :stops-label="t('quick.stops.to')"
+            :nearby="quick.destination.nearby.value"
+            :status="quick.destination.status.value"
+            @retry="quick.destination.retry"
+          />
+        </template>
         <SegmentedControl v-model="mode" :label="t('plan.mode.label')" :options="modes" />
         <div class="grid grid-cols-2 gap-3">
           <div class="flex flex-col gap-2">

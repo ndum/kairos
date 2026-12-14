@@ -248,7 +248,9 @@
     "stops": {
       "loading": "Haltestellen in der Nähe werden gesucht …",
       "none": "In der Nähe dieses Orts gibt es keine Haltestelle.",
-      "failed": "Die Haltestellen in der Nähe konnten nicht geladen werden."
+      "failed": "Die Haltestellen in der Nähe konnten nicht geladen werden.",
+      "from": "Einsteigen bei",
+      "to": "Aussteigen bei"
     }
   },
   "routes": {
