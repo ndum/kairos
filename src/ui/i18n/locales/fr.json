@@ -177,6 +177,11 @@
       "action": "Vers les trajets"
     },
     "title": "Planifier",
+    "source": {
+      "label": "Planifier avec",
+      "route": "Mes trajets",
+      "quick": "Une destination libre"
+    },
     "direction": "Sens",
     "mode": {
       "label": "Heure",
@@ -223,6 +228,27 @@
         "cableway": "Téléphérique {name}",
         "other": "{name}"
       }
+    }
+  },
+  "quick": {
+    "from": "De",
+    "to": "À",
+    "placeholder": "Arrêt, adresse ou entreprise",
+    "swap": "Inverser départ et destination",
+    "hint": "Saisis un départ et une destination. Kairos cherche les arrêts à proximité et n’en garde rien.",
+    "noResults": "Aucun arrêt ni lieu trouvé.",
+    "searchFailed": "La recherche n’est pas possible pour le moment.",
+    "found": "Rien trouvé | Un résultat | {count} résultats",
+    "position": {
+      "set": "Ma position",
+      "name": "Ma position",
+      "denied": "Pas d’accès à la position.",
+      "unavailable": "La position n’est pas disponible pour le moment."
+    },
+    "stops": {
+      "loading": "Recherche des arrêts à proximité …",
+      "none": "Il n’y a aucun arrêt près de ce lieu.",
+      "failed": "Les arrêts à proximité n’ont pas pu être chargés."
     }
   },
   "routes": {

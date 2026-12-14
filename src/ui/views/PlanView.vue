@@ -22,7 +22,9 @@ import RouteSwitcher from '../now/RouteSwitcher.vue'
 import { useRouteChoice } from '../now/use-route-choice'
 import PlanResult from '../plan/PlanResult.vue'
 import TripSheet from '../plan/TripSheet.vue'
-import { usePlan } from '../plan/use-plan'
+import QuickTripFields from '../plan/QuickTripFields.vue'
+import { type PlanInput, usePlan } from '../plan/use-plan'
+import { useQuickTrip } from '../plan/use-quick-trip'
 import { useServices } from '../services'
 import { usePinStore } from '../stores/pin'
 import { useRouteStore } from '../stores/routes'
@@ -64,20 +66,39 @@ function setNow(): void {
   mode.value = 'depart'
 }
 
-const input = computed(() => {
-  const route = choice.route.value
-  if (!route || !date.value || !time.value) return null
+// A trip along one of the routes, or once to any destination without a route.
+type Source = 'route' | 'quick'
+const source = ref<Source>(store.routes.length > 0 ? 'route' : 'quick')
+const sources = computed(
+  () =>
+    [
+      { value: 'route', label: t('plan.source.route') },
+      { value: 'quick', label: t('plan.source.quick') },
+    ] as const,
+)
+const quick = useQuickTrip()
+
+// Kept apart from the time, so a new time does not count as a new trip.
+const ends = computed(() => {
+  if (source.value === 'quick') return quick.ends.value
+  return choice.route.value ? endpoints(choice.route.value, direction.value) : null
+})
+const preferredLines = computed(() =>
+  source.value === 'route' && choice.route.value
+    ? choice.route.value.preferredLines.map((line) => line.name)
+    : [],
+)
+
+const input = computed((): PlanInput | null => {
+  if (!ends.value || !date.value || !time.value) return null
   return {
-    route,
-    direction: direction.value,
+    ends: ends.value,
+    preferredLines: preferredLines.value,
     request: { mode: mode.value, at: fromLocal(date.value, time.value) },
   }
 })
 const { plan, status, retry } = usePlan(input)
-
-const ends = computed(() =>
-  choice.route.value ? endpoints(choice.route.value, direction.value) : null,
-)
+const canPin = computed(() => source.value === 'route')
 
 const directions = computed(() => {
   const route = choice.route.value
@@ -107,7 +128,7 @@ function showDetails(trip: Trip): void {
 
 function pin(trip: Trip): void {
   const route = choice.route.value
-  if (!route) return
+  if (!route || !canPin.value) return
   pins.pin(route, direction.value, trip)
   toasts.show(t('plan.pinnedToast'))
 }
@@ -115,7 +136,7 @@ function pin(trip: Trip): void {
 const { prefers, prefer } = usePreferLines()
 const canPrefer = computed(() => {
   const route = choice.route.value
-  return !!route && !!selected.value && !prefers(route, selected.value)
+  return canPin.value && !!route && !!selected.value && !prefers(route, selected.value)
 })
 </script>
 
@@ -125,23 +146,30 @@ const canPrefer = computed(() => {
       {{ t('plan.title') }}
     </h1>
 
-    <EmptyState
-      v-if="!choice.route.value"
-      :icon="IconCalendarTime"
-      :title="t('plan.empty.title')"
-      :text="t('plan.empty.text')"
-      :action="{ label: t('plan.empty.action'), to: { name: 'routes' } }"
-    />
-
-    <div v-else class="layout">
+    <div class="layout">
       <GlassCard tag="form" class="panel flex flex-col gap-5" @submit.prevent="retry">
-        <RouteSwitcher
-          v-if="store.routes.length > 1"
-          :routes="store.routes"
-          :selected="choice.route.value.id"
-          @select="choice.select"
+        <SegmentedControl v-model="source" :label="t('plan.source.label')" :options="sources" />
+        <template v-if="source === 'route' && choice.route.value">
+          <RouteSwitcher
+            v-if="store.routes.length > 1"
+            :routes="store.routes"
+            :selected="choice.route.value.id"
+            @select="choice.select"
+          />
+          <SegmentedControl
+            v-model="direction"
+            :label="t('plan.direction')"
+            :options="directions"
+          />
+        </template>
+        <QuickTripFields
+          v-else-if="source === 'quick'"
+          v-model:from="quick.from.value"
+          v-model:to="quick.to.value"
+          :status="quick.status.value"
+          @swap="quick.swap"
+          @retry="quick.retry"
         />
-        <SegmentedControl v-model="direction" :label="t('plan.direction')" :options="directions" />
         <SegmentedControl v-model="mode" :label="t('plan.mode.label')" :options="modes" />
         <div class="grid grid-cols-2 gap-3">
           <div class="flex flex-col gap-2">
@@ -159,7 +187,18 @@ const canPrefer = computed(() => {
         </BaseButton>
       </GlassCard>
 
+      <EmptyState
+        v-if="source === 'route' && !choice.route.value"
+        :icon="IconCalendarTime"
+        :title="t('plan.empty.title')"
+        :text="t('plan.empty.text')"
+        :action="{ label: t('plan.empty.action'), to: { name: 'routes' } }"
+      />
+      <p v-else-if="!input" class="self-start heading-chip text-ink-muted">
+        {{ t('quick.hint') }}
+      </p>
       <section
+        v-else
         class="flex flex-col gap-3"
         :aria-labelledby="resultsId"
         :aria-busy="status === 'loading'"
@@ -189,6 +228,7 @@ const canPrefer = computed(() => {
                 :trip
                 :recommended="trip === plan.recommended"
                 :pinned="pins.isPinned(trip)"
+                :can-pin
                 @details="showDetails(trip)"
                 @pin="pin(trip)"
               />
@@ -202,6 +242,7 @@ const canPrefer = computed(() => {
                   :trip
                   :recommended="false"
                   :pinned="pins.isPinned(trip)"
+                  :can-pin
                   @details="showDetails(trip)"
                   @pin="pin(trip)"
                 />
@@ -218,6 +259,7 @@ const canPrefer = computed(() => {
       :trip="selected"
       :ends
       :pinned="pins.isPinned(selected)"
+      :can-pin
       :can-prefer
       @pin="pin(selected)"
       @unpin="pins.unpin"

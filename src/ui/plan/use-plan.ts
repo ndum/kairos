@@ -1,14 +1,15 @@
 import { type Ref, onScopeDispose, ref, shallowRef, watch } from 'vue'
 
 import { type Plan, type PlanRequest, planTrips } from '@/application/planning'
-import { type Direction, type Route, endpoints } from '@/domain/route'
+import type { Endpoints } from '@/domain/route'
 import type { Duration } from '@/domain/time'
 
 import { useServices } from '../services'
 
 export interface PlanInput {
-  readonly route: Route
-  readonly direction: Direction
+  readonly ends: Endpoints
+  /** Names of the lines the user prefers. An empty list accepts every line. */
+  readonly preferredLines: readonly string[]
   readonly request: PlanRequest
 }
 
@@ -35,8 +36,8 @@ export function usePlan(input: Ref<PlanInput | null>, delay: Duration = 300) {
     try {
       plan.value = await planTrips(
         timetable,
-        endpoints(current.route, current.direction),
-        current.route.preferredLines.map((line) => line.name),
+        current.ends,
+        current.preferredLines,
         current.request,
         request.signal,
       )

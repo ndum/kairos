@@ -177,6 +177,11 @@
       "action": "Ai percorsi"
     },
     "title": "Pianifica",
+    "source": {
+      "label": "Pianifica con",
+      "route": "I miei percorsi",
+      "quick": "Una meta libera"
+    },
     "direction": "Direzione",
     "mode": {
       "label": "Ora",
@@ -223,6 +228,27 @@
         "cableway": "Funivia {name}",
         "other": "{name}"
       }
+    }
+  },
+  "quick": {
+    "from": "Da",
+    "to": "A",
+    "placeholder": "Fermata, indirizzo o azienda",
+    "swap": "Scambia partenza e meta",
+    "hint": "Inserisci partenza e meta. Kairos cerca le fermate vicine e non ne salva nulla.",
+    "noResults": "Nessuna fermata e nessun luogo trovati.",
+    "searchFailed": "La ricerca non è possibile al momento.",
+    "found": "Niente trovato | Un risultato | {count} risultati",
+    "position": {
+      "set": "La mia posizione",
+      "name": "La mia posizione",
+      "denied": "Nessun accesso alla posizione.",
+      "unavailable": "La posizione non è disponibile al momento."
+    },
+    "stops": {
+      "loading": "Ricerca delle fermate vicine …",
+      "none": "Non c’è nessuna fermata vicino a questo luogo.",
+      "failed": "Non è stato possibile caricare le fermate vicine."
     }
   },
   "routes": {
