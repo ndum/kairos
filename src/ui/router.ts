@@ -55,6 +55,8 @@ export function createAppRouter(
       { path: '/:pathMatch(.*)*', redirect: '/' },
     ],
     // The browser restores the position on load. Scrolling then would force an early layout.
+    // The replacement in vue-router/experimental is not stable yet.
+    // eslint-disable-next-line @typescript-eslint/no-deprecated
     scrollBehavior: (_to, from, saved) => (from === START_LOCATION ? false : (saved ?? { top: 0 })),
   })
 }

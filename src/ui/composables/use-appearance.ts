@@ -14,7 +14,7 @@ export const STILL_STORAGE_KEY = 'kairos:still'
 
 /** Shared, so the app and the settings change one and the same state. */
 export const useAppearance = createSharedComposable(() => {
-  const colorMode = useColorMode({ storageKey: THEME_STORAGE_KEY, disableTransition: false })
+  const { store: theme } = useColorMode({ storageKey: THEME_STORAGE_KEY, disableTransition: false })
   const systemMotion = usePreferredReducedMotion()
   const reduceMotion = useStorage(STILL_STORAGE_KEY, false)
 
@@ -25,7 +25,7 @@ export const useAppearance = createSharedComposable(() => {
 
   return {
     /** The user's choice: follow the system, or always light or dark. */
-    theme: colorMode.store,
+    theme,
     /** The user's choice to reduce motion in the app, on top of the system setting. */
     reduceMotion,
     /** Movements are frozen when the system or the app asks for reduced motion. */
