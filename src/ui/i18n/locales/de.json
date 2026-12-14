@@ -177,6 +177,11 @@
       "action": "Zu den Routen"
     },
     "title": "Planen",
+    "source": {
+      "label": "Planen mit",
+      "route": "Meinen Routen",
+      "quick": "Freiem Ziel"
+    },
     "direction": "Richtung",
     "mode": {
       "label": "Zeit",
@@ -223,6 +228,27 @@
         "cableway": "Seilbahn {name}",
         "other": "{name}"
       }
+    }
+  },
+  "quick": {
+    "from": "Von",
+    "to": "Nach",
+    "placeholder": "Haltestelle, Adresse oder Firma",
+    "swap": "Start und Ziel tauschen",
+    "hint": "Gib Start und Ziel ein. Kairos sucht die Haltestellen in der Nähe und speichert nichts davon.",
+    "noResults": "Keine Haltestelle und kein Ort gefunden.",
+    "searchFailed": "Die Suche ist gerade nicht möglich.",
+    "found": "Nichts gefunden | Ein Treffer | {count} Treffer",
+    "position": {
+      "set": "Mein Standort",
+      "name": "Mein Standort",
+      "denied": "Kein Zugriff auf den Standort.",
+      "unavailable": "Der Standort ist gerade nicht verfügbar."
+    },
+    "stops": {
+      "loading": "Haltestellen in der Nähe werden gesucht …",
+      "none": "In der Nähe dieses Orts gibt es keine Haltestelle.",
+      "failed": "Die Haltestellen in der Nähe konnten nicht geladen werden."
     }
   },
   "routes": {

@@ -14,7 +14,16 @@ import LineBadge from '../components/LineBadge.vue'
 import { useFormat } from '../composables/use-format'
 import TransferRiskTag from '../now/TransferRiskTag.vue'
 
-const props = defineProps<{ trip: Trip; recommended: boolean; pinned: boolean }>()
+const props = withDefaults(
+  defineProps<{
+    trip: Trip
+    recommended: boolean
+    pinned: boolean
+    /** Only a trip of a route can be kept, since its countdown runs on the board of the route. */
+    canPin?: boolean
+  }>(),
+  { canPin: true },
+)
 
 const emit = defineEmits<{ details: []; pin: [] }>()
 
@@ -68,7 +77,12 @@ const risk = computed(() => transferRiskOf(props.trip.journey))
         <IconListDetails aria-hidden="true" />
         {{ t('plan.details') }}
       </BaseButton>
-      <BaseButton v-if="!pinned" variant="quiet" :aria-describedby="headingId" @click="emit('pin')">
+      <BaseButton
+        v-if="canPin && !pinned"
+        variant="quiet"
+        :aria-describedby="headingId"
+        @click="emit('pin')"
+      >
         <IconPinned aria-hidden="true" />
         {{ t('plan.pin') }}
       </BaseButton>

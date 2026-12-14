@@ -12,7 +12,7 @@ test('navigates between the three areas', async ({ page }) => {
   const navigation = page.getByRole('navigation', { name: 'Hauptnavigation' })
 
   await navigation.getByRole('link', { name: 'Planen' }).click()
-  await expect(page.getByRole('heading', { name: 'Zuerst eine Route anlegen' })).toBeVisible()
+  await expect(page.getByRole('combobox', { name: 'Nach' })).toBeVisible()
 
   await navigation.getByRole('link', { name: 'Routen' }).click()
   await expect(page).toHaveURL(/#\/routes$/)

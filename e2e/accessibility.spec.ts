@@ -60,6 +60,13 @@ for (const colorScheme of ['light', 'dark'] as const) {
       expect(await violations(page, 'dialog[open]')).toEqual([])
     })
 
+    test('planning to a free destination is accessible', async ({ page }) => {
+      await page.goto('/#/plan')
+      await expect(page.getByRole('combobox', { name: 'Nach' })).toBeVisible()
+
+      expect(await violations(page)).toEqual([])
+    })
+
     test('the routes, the editor and the dialogs are accessible', async ({ page }) => {
       await seedRoutes(page, [liestalToMesseplatz])
       await page.getByRole('link', { name: 'Routen' }).click()

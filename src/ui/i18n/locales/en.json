@@ -177,6 +177,11 @@
       "action": "Go to routes"
     },
     "title": "Plan",
+    "source": {
+      "label": "Plan with",
+      "route": "My routes",
+      "quick": "Any destination"
+    },
     "direction": "Direction",
     "mode": {
       "label": "Time",
@@ -223,6 +228,27 @@
         "cableway": "Cable car {name}",
         "other": "{name}"
       }
+    }
+  },
+  "quick": {
+    "from": "From",
+    "to": "To",
+    "placeholder": "Stop, address or company",
+    "swap": "Swap start and destination",
+    "hint": "Enter a start and a destination. Kairos looks for the stops nearby and keeps none of it.",
+    "noResults": "No stop and no place found.",
+    "searchFailed": "Searching is not possible right now.",
+    "found": "Nothing found | One result | {count} results",
+    "position": {
+      "set": "My location",
+      "name": "My location",
+      "denied": "No access to the location.",
+      "unavailable": "The location is not available right now."
+    },
+    "stops": {
+      "loading": "Looking for stops nearby …",
+      "none": "There is no stop near this place.",
+      "failed": "The stops nearby could not be loaded."
     }
   },
   "routes": {

@@ -2,7 +2,7 @@ import { afterEach, expect, test, vi } from 'vitest'
 import { userEvent } from 'vitest/browser'
 
 import type { TimetablePort } from '@/application/ports/timetable'
-import { at, busLine, home, morningCommute, office, route, trainLine } from '@/test/builders'
+import { at, busLine, home, morningCommute, office, route, stop, trainLine } from '@/test/builders'
 import { renderWithApp } from '@/test/render'
 
 import PlanView from './PlanView.vue'
@@ -20,11 +20,57 @@ afterEach(() => {
   localStorage.clear()
 })
 
-test('asks to set up a route first', async () => {
+test('starts with a free destination and asks for a route only when chosen', async () => {
   const screen = await renderWithApp(PlanView, { path: '/plan' })
+
+  await expect.element(screen.getByRole('combobox', { name: 'Nach' })).toBeVisible()
+  await screen.getByText('Meinen Routen').click()
 
   await expect
     .element(screen.getByRole('heading', { name: 'Zuerst eine Route anlegen' }))
+    .toBeVisible()
+})
+
+test('plans once from the position to a stop found by name, without keeping the trip', async () => {
+  const position = { latitude: 47.5596, longitude: 7.5886 }
+  const source = {
+    ...timetable(),
+    stopsNear: vi
+      .fn<TimetablePort['stopsNear']>()
+      .mockResolvedValue([{ ...stop('Riverside'), coordinates: position }]),
+    searchStops: vi.fn<TimetablePort['searchStops']>().mockResolvedValue([stop('Market Square')]),
+  }
+  const screen = await renderWithApp(PlanView, {
+    path: '/plan',
+    routes: [commute],
+    timetable: source,
+    location: { kind: 'found', coordinates: position },
+  })
+
+  await screen.getByText('Freiem Ziel').click()
+  await screen.getByRole('button', { name: 'Mein Standort' }).click()
+  await expect.element(screen.getByRole('combobox', { name: 'Von' })).toHaveValue('Mein Standort')
+  await userEvent.fill(screen.getByRole('combobox', { name: 'Nach' }), 'Market')
+  await screen.getByRole('option', { name: 'Market Square' }).click()
+
+  await expect.element(screen.getByRole('article', { name: /07:09/ })).toBeVisible()
+  expect(source.findJourneys).toHaveBeenLastCalledWith(
+    expect.objectContaining({ from: stop('Riverside'), to: stop('Market Square') }),
+    expect.any(AbortSignal),
+  )
+  await expect.element(screen.getByRole('button', { name: 'Merken' })).not.toBeInTheDocument()
+})
+
+test('says when the position cannot be used', async () => {
+  const screen = await renderWithApp(PlanView, {
+    path: '/plan',
+    location: { kind: 'denied' },
+  })
+
+  await screen.getByRole('button', { name: 'Mein Standort' }).click()
+
+  await expect
+    .element(screen.getByRole('status').filter({ hasText: 'Kein Zugriff auf den Standort.' }))
     .toBeVisible()
 })
 
