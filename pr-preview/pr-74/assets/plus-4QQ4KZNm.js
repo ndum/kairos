@@ -1,0 +1,1 @@
+import{Ot as e,et as t,ht as n,rt as r}from"./vendor-DLRgPeR7.js";var i={viewBox:`0 0 24 24`,width:`1.2em`,height:`1.2em`},a=e({name:`tabler-plus`,render:function(e,a){return n(),r(`svg`,i,[...a[0]||=[t(`path`,{fill:`none`,stroke:`currentColor`,"stroke-linecap":`round`,"stroke-linejoin":`round`,"stroke-width":`2`,d:`M12 5v14m-7-7h14`},null,-1)]])}});export{a as t};
